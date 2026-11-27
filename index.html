@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1a7a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Photobooth SKPJ">
+<title>Photobooth Majlis Anugerah Kecemerlangan SK Peramu Jaya 2026</title>
+<style>
+:root{--navy:#08165c;--blue:#1230b8;--gold:#e8b034;--gold2:#ffe28c;--ink:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:linear-gradient(180deg,#0c24a0,#06103f);color:var(--ink);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.screen{display:none;max-width:480px;margin:0 auto;padding:16px 0 24px;text-align:center}
+.screen.on{display:block}
+h1{font-family:Georgia,"Times New Roman",serif;color:var(--gold2);font-size:2.2rem;margin:18px 0 4px}
+p.sub{margin:0 0 20px;opacity:.85;line-height:1.4}
+h2{font-size:1rem;font-weight:600;margin:22px 0 10px;color:#9fc0ff}
+.hero{width:100%;border-radius:22px;border:3px solid var(--gold)}
+.opts{display:flex;gap:14px;justify-content:center;align-items:flex-end}
+.opt{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:12px;color:#fff;font:inherit;cursor:pointer}
+.opt img{display:block;height:150px;background:repeating-conic-gradient(#e7ebff 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:8px}
+.opt.land img{height:100px}
+.opt span{display:block;margin-top:8px;font-weight:600}
+.opt:active,.opt:focus-visible{border-color:var(--gold);outline:none}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bar b{font-size:1.05rem}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;cursor:pointer}
+.stage{position:relative;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;max-width:100%;max-height:62vh}
+.stage video,.stage canvas.live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage img.fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:9rem;font-weight:800;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.5);pointer-events:none}
+#msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:28px;background:rgba(6,16,63,.92);line-height:1.5}
+.zoom{display:flex;align-items:center;gap:10px;margin:14px 4px}
+.zoom input{flex:1;accent-color:var(--gold)}
+.row{display:flex;align-items:center;justify-content:space-around;margin-top:6px}
+.sm{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#fff;font:inherit;font-size:.9rem;cursor:pointer}
+.sm i{font-style:normal;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.shutter{width:82px;height:82px;border-radius:50%;border:5px solid var(--gold2);background:transparent;padding:0;cursor:pointer}
+.shutter::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));border:4px solid var(--navy)}
+.shutter:disabled{opacity:.5}
+.result img{max-width:100%;max-height:60vh;border-radius:18px;border:3px solid var(--gold);display:block;margin:0 auto}
+.note{font-size:.9rem;opacity:.85;margin:12px 0;line-height:1.45}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.btn{flex:1 1 140px;padding:14px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.pri{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy)}
+#hint{font-size:.85rem;opacity:.8;margin-top:18px}
+@media print{
+  body{background:#fff;padding:0}
+  .screen,.screen.on{display:none!important}
+  #printArea{display:block!important;position:fixed;inset:0}
+  #printArea{background:#fff}
+  #printArea img{width:100%;height:100%;object-fit:cover;display:block}
+}
+#printArea{display:none}
+@media (prefers-reduced-motion:no-preference){.stage{transition:box-shadow .2s}}
+</style>
+</head>
+<body>
+
+<!-- 1. Pilih bingkai -->
+<section class="screen on" id="s-home">
+  <img class="hero" src="assets/frame-landscape.png" alt="Bingkai Majlis Anugerah Kecemerlangan SK Peramu Jaya 2026" style="background:#fff">
+  <h1>Photobooth</h1>
+  <p class="sub">Majlis Anugerah Kecemerlangan<br>SK Peramu Jaya 2026</p>
+  <h2>Pilih bingkai</h2>
+  <div class="opts">
+    <button class="opt" data-f="portrait"><img src="assets/frame-portrait.png" alt=""><span>Potret</span></button>
+    <button class="opt land" data-f="landscape"><img src="assets/frame-landscape.png" alt=""><span>Landskap</span></button>
+  </div>
+  <p id="hint">iPhone/iPad: tekan Kongsi, kemudian “Add to Home Screen” untuk pasang aplikasi.</p>
+</section>
+
+<!-- 2. Kamera -->
+<section class="screen" id="s-cam">
+  <div class="bar">
+    <button class="ib" id="back" aria-label="Kembali">←</button>
+    <b id="ttl">Bingkai Potret</b>
+    <button class="ib" id="swapf" aria-label="Tukar bingkai">⇄</button>
+  </div>
+  <div class="stage" id="stage">
+    <video id="vid" playsinline muted autoplay></video>
+    <canvas class="live" id="still" style="display:none"></canvas>
+    <img class="fr" id="fr" alt="">
+    <div id="count"></div>
+    <div id="msg"><div>Kamera tidak dapat dibuka.<br><br>Benarkan akses kamera dalam tetapan pelayar, atau guna butang <b>Galeri</b> di bawah.</div></div>
+  </div>
+  <div class="zoom"><span>🔍−</span><input type="range" id="zoom" min="1" max="3" step="0.05" value="1" aria-label="Zum"><span>🔍+</span></div>
+  <div class="row">
+    <button class="sm" id="gal"><i>🖼️</i>Galeri</button>
+    <button class="shutter" id="shot" aria-label="Ambil gambar"></button>
+    <button class="sm" id="flip"><i>🔄</i>Tukar</button>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+</section>
+
+<!-- 3. Hasil -->
+<section class="screen result" id="s-res">
+  <div class="bar"><button class="ib" id="back2" aria-label="Kembali">←</button><b>Gambar Anda</b><span style="width:44px"></span></div>
+  <img id="out" alt="Gambar dengan bingkai">
+  <p class="note" id="saveNote">Tekan <b>Cetak</b> untuk cetak terus, atau <b>Kongsi</b> / <b>Muat Turun</b>, kemudian pilih “Save Image / Simpan Imej”.<br>Atau tekan lama pada gambar → “Save to Photos”.</p>
+  <div class="btns">
+    <button class="btn pri" id="print">🖨️ Cetak</button>
+    <button class="btn" id="dl">⬇️ Muat Turun</button>
+    <button class="btn" id="share">📤 Kongsi</button>
+    <button class="btn" id="again">📸 Ambil Semula</button>
+  </div>
+</section>
+
+<div id="printArea"><img id="printImg" alt=""></div>
+
+<script>
+// ===== Tetapan =====
+const DRIVE_URL = "";            // Pilihan: tampal URL Google Apps Script di sini untuk simpan salinan ke Google Drive
+const FRAMES = { portrait:"assets/frame-portrait.png", landscape:"assets/frame-landscape.png" };
+const NAMES  = { portrait:"Bingkai Potret", landscape:"Bingkai Landskap" };
+const SIZES  = { portrait:[1200,1800], landscape:[1800,1200] };   // nisbah 2:3 = kertas 4R
+
+const $ = id => document.getElementById(id);
+const screens = ["home","cam","res"];
+const show = n => screens.forEach(s => $("s-"+s).classList.toggle("on", s===n));
+
+let fmt="portrait", facing="user", stream=null, photo=null, outBlob=null;
+const frameImgs = {};
+for (const k in FRAMES){ const i=new Image(); i.src=FRAMES[k]; frameImgs[k]=i; }
+
+function layout(){
+  const [w,h]=SIZES[fmt]; const st=$("stage");
+  const maxH=innerHeight*0.62, maxW=Math.min(innerWidth-32,480);
+  let W=maxW, H=W*h/w; if(H>maxH){H=maxH; W=H*w/h;}
+  st.style.width=W+"px"; st.style.height=H+"px";
+  $("fr").src=FRAMES[fmt]; $("ttl").textContent=NAMES[fmt];
+}
+function mirrored(){ return facing==="user" && !photo; }
+function applyView(){
+  const z=+$("zoom").value, v=$("vid");
+  v.style.transform=`${mirrored()?"scaleX(-1) ":""}scale(${z})`;
+}
+
+async function startCam(){
+  stopCam(); $("msg").style.display="none";
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1920}},audio:false});
+    $("vid").srcObject=stream; await $("vid").play(); applyView();
+  }catch(e){ $("msg").style.display="flex"; }
+}
+function stopCam(){ if(stream){stream.getTracks().forEach(t=>t.stop()); stream=null;} }
+
+function drawCover(ctx, src, sw, sh, W, H, zoom, mirror){
+  const s = Math.max(W/sw, H/sh)*zoom, dw=sw*s, dh=sh*s;
+  ctx.save();
+  if(mirror){ ctx.translate(W,0); ctx.scale(-1,1); }
+  ctx.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
+  ctx.restore();
+}
+
+function compose(src, sw, sh, mirror){
+  const [W,H]=SIZES[fmt], c=document.createElement("canvas"); c.width=W; c.height=H;
+  const ctx=c.getContext("2d");
+  ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H);
+  drawCover(ctx, src, sw, sh, W, H, +$("zoom").value, mirror);
+  ctx.drawImage(frameImgs[fmt],0,0,W,H);
+  return new Promise(res=>c.toBlob(b=>res(b),"image/jpeg",0.92));
+}
+
+async function finish(blob){
+  outBlob=blob; $("out").src=URL.createObjectURL(blob); stopCam(); show("res");
+  if(DRIVE_URL){ // simpan salinan ke Google Drive (senyap)
+    const r=new FileReader(); r.onload=()=>fetch(DRIVE_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({name:fileName(),data:r.result})}).catch(()=>{}); r.readAsDataURL(blob);
+  }
+}
+const fileName = () => `SKPJ2026_${fmt}_${new Date().toISOString().replace(/\D/g,"").slice(0,14)}.jpg`;
+
+async function countdown(){
+  const el=$("count"); el.style.display="flex";
+  for(let n=3;n>0;n--){ el.textContent=n; await new Promise(r=>setTimeout(r,1000)); }
+  el.style.display="none";
+}
+
+// ===== Acara =====
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ fmt=b.dataset.f; photo=null; $("still").style.display="none"; $("zoom").value=1; layout(); show("cam"); startCam(); });
+$("back").onclick=()=>{ stopCam(); show("home"); };
+$("back2").onclick=()=>{ show("cam"); startCam(); };
+$("again").onclick=()=>{ photo=null; $("still").style.display="none"; $("vid").style.display="block"; show("cam"); startCam(); };
+$("swapf").onclick=()=>{ fmt = fmt==="portrait"?"landscape":"portrait"; layout(); applyView(); };
+$("flip").onclick=()=>{ facing = facing==="user"?"environment":"user"; photo=null; $("still").style.display="none"; $("vid").style.display="block"; startCam(); };
+$("zoom").oninput=()=>{ if(photo) drawPhotoPreview(); else applyView(); };
+$("gal").onclick=()=>$("file").click();
+$("file").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const i=new Image(); i.onload=()=>{ photo=i; stopCam(); $("vid").style.display="none"; $("msg").style.display="none"; $("still").style.display="block"; drawPhotoPreview(); };
+  i.src=URL.createObjectURL(f); e.target.value="";
+};
+function drawPhotoPreview(){
+  const c=$("still"), r=$("stage").getBoundingClientRect(); c.width=r.width*2; c.height=r.height*2;
+  const x=c.getContext("2d"); x.fillStyle="#000"; x.fillRect(0,0,c.width,c.height);
+  drawCover(x,photo,photo.naturalWidth,photo.naturalHeight,c.width,c.height,+$("zoom").value,false);
+}
+$("shot").onclick=async()=>{
+  const b=$("shot"); b.disabled=true;
+  try{
+    if(photo){ finish(await compose(photo,photo.naturalWidth,photo.naturalHeight,false)); }
+    else{
+      if(!stream){ $("msg").style.display="flex"; return; }
+      await countdown();
+      const v=$("vid"); finish(await compose(v,v.videoWidth,v.videoHeight,facing==="user"));
+    }
+  } finally { b.disabled=false; }
+};
+$("print").onclick=()=>{
+  // saiz kertas 4R: 4x6 inci (potret) atau 6x4 inci (landskap)
+  let st=document.getElementById("pageSize"); if(!st){ st=document.createElement("style"); st.id="pageSize"; document.head.appendChild(st); }
+  st.textContent=`@page{size:${fmt==="portrait"?"4in 6in":"6in 4in"};margin:0}`;
+  $("printImg").src=$("out").src;
+  setTimeout(()=>window.print(),150);
+};
+$("dl").onclick=()=>{ const a=document.createElement("a"); a.href=$("out").src; a.download=fileName(); document.body.appendChild(a); a.click(); a.remove(); };
+$("share").onclick=async()=>{
+  const f=new File([outBlob],fileName(),{type:"image/jpeg"});
+  if(navigator.canShare && navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:"Photobooth SK Peramu Jaya 2026"}); }catch(e){} }
+  else $("dl").click();
+};
+addEventListener("resize",()=>{ if($("s-cam").classList.contains("on")) layout(); });
+if(window.matchMedia("(display-mode: standalone)").matches) $("hint").style.display="none";
+</script>
+</body>
+</html>
