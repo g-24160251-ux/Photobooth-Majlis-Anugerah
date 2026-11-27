@@ -103,6 +103,7 @@ h2{font-size:1rem;font-weight:600;margin:22px 0 10px;color:#9fc0ff}
   <div class="bar"><button class="ib" id="back2" aria-label="Kembali">←</button><b>Gambar Anda</b><span style="width:44px"></span></div>
   <img id="out" alt="Gambar dengan bingkai">
   <p class="note" id="saveNote">Tekan <b>Cetak</b> untuk cetak terus, atau <b>Kongsi</b> / <b>Muat Turun</b>, kemudian pilih “Save Image / Simpan Imej”.<br>Atau tekan lama pada gambar → “Save to Photos”.</p>
+  <p class="note" id="driveNote" aria-live="polite"></p>
   <div class="btns">
     <button class="btn pri" id="print">🖨️ Cetak</button>
     <button class="btn" id="dl">⬇️ Muat Turun</button>
@@ -169,9 +170,25 @@ function compose(src, sw, sh, mirror){
 
 async function finish(blob){
   outBlob=blob; $("out").src=URL.createObjectURL(blob); stopCam(); show("res");
-  if(DRIVE_URL){ // simpan salinan ke Google Drive (senyap)
-    const r=new FileReader(); r.onload=()=>fetch(DRIVE_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({name:fileName(),data:r.result})}).catch(()=>{}); r.readAsDataURL(blob);
-  }
+  const note=$("driveNote"); note.textContent="";
+  if(!DRIVE_URL) return;
+  note.textContent="Menyimpan ke Google Drive...";
+  const r=new FileReader();
+  r.onload=async()=>{
+    let resp;
+    try{
+      // text/plain = permintaan mudah (tiada preflight); respons Apps Script boleh dibaca
+      resp=await fetch(DRIVE_URL,{method:"POST",body:JSON.stringify({name:fileName(),data:r.result})});
+    }catch(e){
+      // permintaan sudah dihantar; hanya respons disekat pelayar
+      note.textContent="Dihantar ke Google Drive (tidak dapat disahkan). Semak folder Drive.";
+      return;
+    }
+    let t=""; try{ t=(await resp.text()).trim(); }catch(e){}
+    if(t==="ok") note.textContent="\u2705 Disimpan ke Google Drive.";
+    else note.textContent="\u26a0\ufe0f Gagal simpan ke Drive: "+(t.replace(/<[^>]*>/g," ").slice(0,140)||("kod "+resp.status));
+  };
+  r.readAsDataURL(blob);
 }
 const fileName = () => `SKPJ2026_${fmt}_${new Date().toISOString().replace(/\D/g,"").slice(0,14)}.jpg`;
 
